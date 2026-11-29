@@ -18,7 +18,7 @@ parser.add_argument('--evaluate', choices=['true','false'], default="false")
 parser.add_argument('--verbose', type=int, choices=[0,1,2], default=1)
 parser.add_argument('--one_hot', choices=['true','false'], default="false")
 parser.add_argument('--stretch_goal', choices=['true', 'false'], default="false")
-
+parser.add_argument('--growth_seed', type=int, default=1)
 
 base_args, _ = parser.parse_known_args()
 if base_args.env_type == 'custom':
@@ -81,7 +81,8 @@ if args.env_type == "baseline":
         over_grazing_thresh=900.0,
         reward_weights=(1.0, 1.0, 1.0),  
         one_hot=(args.one_hot == "true"),
-        stretch_goal=(args.stretch_goal == "true")
+        stretch_goal=(args.stretch_goal == "true"),
+        growth_seed=args.growth_seed
     )
     rotational_agent = RotationalGrazingAgent(num_of_herds=1, num_of_paddocks=3, one_hot=(args.one_hot == "true"))
     
@@ -99,7 +100,8 @@ elif args.env_type == "custom":
         over_grazing_thresh=args.over_grazing_thresh,
         reward_weights=tuple(args.reward_weights),
         one_hot=(args.one_hot == "true"),
-        stretch_goal=(args.stretch_goal == "true")
+        stretch_goal=(args.stretch_goal == "true"),
+        growth_seed=args.growth_seed
     )
     rotational_agent = RotationalGrazingAgent(num_of_herds=args.num_of_herds,  num_of_paddocks=args.num_of_paddocks, one_hot=(args.one_hot == "true"))
 

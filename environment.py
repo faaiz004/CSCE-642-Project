@@ -5,8 +5,7 @@ import matplotlib.pyplot as plt
 
 # FarmSimulator is a Child Class of Gymnasium so it inherits all the relevant functions from that class
 class FarmSimulator(gym.Env):
-
-    def __init__(self, num_of_paddocks, num_of_herds, animal_per_herd, area_per_paddock, episode_length, b, r, rain_thresh, over_grazing_thresh, reward_weights, one_hot = False, stretch_goal = False):
+    def __init__(self, num_of_paddocks, num_of_herds, animal_per_herd, area_per_paddock, episode_length, b, r, rain_thresh, over_grazing_thresh, reward_weights, one_hot = False, stretch_goal = False, growth_seed = 1):
         self.num_of_paddocks = num_of_paddocks
         self.num_of_herds = num_of_herds
         self.animal_per_herd = animal_per_herd
@@ -17,7 +16,7 @@ class FarmSimulator(gym.Env):
         self.rain_thresh = rain_thresh
         self.over_grazing_thresh = over_grazing_thresh
         self.reward_weights = reward_weights
-        farm_rng = np.random.default_rng(1)
+        farm_rng = np.random.default_rng(growth_seed)
         self.g = farm_rng.uniform(30.0, 50.0, size=self.num_of_paddocks)
         self.one_hot = one_hot
         self.render_mode = "human"
@@ -27,7 +26,10 @@ class FarmSimulator(gym.Env):
             # We model a phenomenon known as soil pugging: livestock graze on wet or saturated soil, and their hooves deform and damage the soil structure.
             self.moisture_thresh = 0.65
             self.max_soil_damage = 0.35
-            self.recovery_days = 30
+            # This sets the recovery days for a pugging event, as 200 > 60 its takes longer than the entire episode
+            self.recovery_days = 200
+            # according to literature pugging reduces utilisation of forage by approximately 37% so we model that over here
+            self.pugging_utilisation_loss = 0.37
             self.soil_damage = np.zeros(self.num_of_paddocks)
         # This will be an array of size len paddocks
         self.current_forage = self.np_random.uniform(
@@ -177,7 +179,11 @@ class FarmSimulator(gym.Env):
                 # we need to specify a particular reward over here
                 reward_overgrazing += 1
             # over here we can get forage eaten as well which contributes to our other reward
-            reward_eaten += self.forage_eaten(starting_forage=current_forage_i,effective_g=effective_g[i],stocking_density=stocking_density[i], num_animals=animals_per_paddock[i])
+            eaten_i = self.forage_eaten(starting_forage=current_forage_i,effective_g=effective_g[i],stocking_density=stocking_density[i], num_animals=animals_per_paddock[i])
+            # this is modelling less forage being eaten as a result of pugging
+            if self.stretch_goal and self.soil_moisture[i] > self.moisture_thresh and stocking_density[i] > 0:
+                eaten_i *= (1 - self.pugging_utilisation_loss)
+            reward_eaten += eaten_i
             self.current_forage[i] = new_forage_i
 
 

@@ -1,0 +1,37 @@
+{
+  "num_episodes": 60,
+  "mean_episode_reward": 13203.8275755,
+  "std_episode_reward": 1166.1306039336985,
+  "average_forage_kg_dm_per_ha": 1570.2203859701388,
+  "average_forage_per_paddock_kg_dm_per_ha": [
+    1682.0505723686324,
+    1724.5259319765132,
+    1225.7397830999862,
+    1581.0554394000262,
+    1655.3994503629522,
+    1552.5511386127291
+  ],
+  "herd_days_per_paddock": {
+    "herd_0": [
+      330,
+      757,
+      730,
+      391,
+      764,
+      628
+    ],
+    "herd_1": [
+      951,
+      535,
+      326,
+      868,
+      486,
+      434
+    ]
+  },
+  "mean_episode_forage_eaten_kg_dm": 13366.577575572976,
+  "mean_episode_distance_moved": 154.91666666666666,
+  "mean_episode_paddock_days_below_threshold": 7.833333333333333,
+  "mean_episode_pugging_events": 6.666666666666667,
+  "mean_soil_damage": 0.07836459490740749
+}
