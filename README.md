@@ -122,7 +122,7 @@ print(f'PPO: {p:.2f}  Rotation: {r:.2f}  Difference: {p - r:+.2f}')
 
 I used Claude Code (Anthropic, 2026) to generate `t_test.py`, `experiments.py`, `experiments_seed_animals.py`, and `README.md` under my direction. I wrote most of the remaining code myself. I used Claude Code to clarify syntax and occasionally incorporated individual lines it suggested.
 
-I wrote the report and used ChatGPT (OpenAI, 2026) to help draft and revise selected passages, interpret the results, and review the README. We also used ChatGPT to identify papers for the literature review and checked the references to the best of our ability.
+I wrote the report and used ChatGPT (OpenAI, 2026) to help draft and revise selected passages and review the README. We also used ChatGPT to identify papers for the literature review and checked the references to the best of our ability.
 
 ### AI tool references
 
